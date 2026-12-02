@@ -16,7 +16,8 @@ function main() {
   const inputArray = readInputFile(filePath);
 
   console.log(`Reading input from ${filePath}`);
-  Day1DustyShed(inputArray);
+  const result = Day1DustyShed(inputArray);
+  console.log('Answer: ' + result);
 }
 
 main();
