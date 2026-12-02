@@ -9,7 +9,7 @@ const exampleArray = [
 
 // Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
 
-function Day1DustyShed(inputArray) {
+function Day1DustyShedPart1(inputArray) {
   console.log("JSDustyShedPart1");
 //   console.log(`Example array length: ${exampleArray.length}`);
   console.log(`Input array length: ${inputArray.length}`);
@@ -46,4 +46,44 @@ function Day1DustyShed(inputArray) {
   return one * two * three;
 }
 
-module.exports = Day1DustyShed;
+function Day1DustyShedPart2(inputArray) {
+  console.log("JSDustyShedPart1");
+//   console.log(`Example array length: ${exampleArray.length}`);
+  console.log(`Input array length: ${inputArray.length}`);
+
+  // step 1: map: key = id, value = count of id
+  const map = new Map();
+  const maplist = inputArray.forEach((id, index) => {
+    const result = map.get(id);
+    if (result) {
+        map.set(id, result + 1);
+    } else {
+        map.set(id, 1);
+    }
+  })
+
+//   for (const [key, value] of map) {
+//     console.log(`${key}: ${value}`);
+//   }
+
+  // step 2: sort by count descending
+  const ascending = Array.from(map.entries()).sort((a, b) => a[1] - b[1]);
+
+//   console.log(descending);
+
+  // step 3: take the first 3 indices and multiply them
+  const one = ascending[0][0];
+//   console.log(one);
+  const two = ascending[1][0];
+//   console.log(two);
+  const three = ascending[2][0];
+//   console.log(three);
+
+  // step 4: return the result
+  return one * two * three;
+}
+
+module.exports = {
+    Day1DustyShedPart1,
+    Day1DustyShedPart2
+};
