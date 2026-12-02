@@ -4,9 +4,9 @@ import java.util.ArrayList;
 //Resources that contribute to solution:
 
 /**
- * Day #:
+ * Day #1:
  * 
- * https://adventofcode.com/2023
+ * https://adventofcode.com/2026
  */
 public class ClassTemplate {
     public static void main(ArrayList<String> inputArray) {
