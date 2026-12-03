@@ -47,8 +47,15 @@ function Day2FarmlandPart1(inputArray) {
       if (arrow == instr) {
         console.log("chars are equal!");
         totalDist = totalDist + currentDist;
+        console.log("---------- currentDist: " + currentDist + " ------------");
+        console.log("---------- totalDist: " + totalDist + " ------------");
         currentDist = 0;
         arrowPosition++;
+        console.log("arrow position val: ", arrowPosition);
+        if (arrow == 'v') {
+          console.log("reset arrow position");
+          arrowPosition = 0;
+        }
         break;
       }
       arrowPosition++;
