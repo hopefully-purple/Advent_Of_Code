@@ -18,7 +18,8 @@ function main() {
   const inputArray = readInputFile(filePath);
   console.log(`Reading input from ${filePath}`);
   
-  const part1Result = Day2Farmland.Day2FarmlandPart1(inputArray);
+  // const part1Result = Day2Farmland.Day2FarmlandPart1(inputArray);
+  const part1Result = Day2Farmland.Day2FarmlandPart1(["roygbv"]);
   console.log("Part 1 answer:", part1Result);
   
   // const part2Result = Day2Farmland.Day2FarmlandPart2(inputArray);

@@ -1,55 +1,67 @@
 
 // A robot with program roygbv would travel a total distance of 11.
+// 6 + 5 = 11
 // A robot with program vbgyor would travel a total distance of 30.
+// 5 + 5 + 5 + 5 + 5 + 5 = 30
 // A robot with program vvvvvv would travel a total distance of 35.
+// 5 + 6 + 6 + 6 + 6 + 6 = 35
 
 //roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+
+//roygbv = 6 chars
+
+// r = 6
+// o = 1
+// y = 2
+// g = 3
+// b = 4
+// v = 5
+
+// Starting at a red waypoint, what distance would the program cause the robot to travel?
 
 function Day2FarmlandPart1(inputArray) {
   console.log("Day2FarmlandPart1");
 //   console.log(`Example array length: ${exampleArray.length}`);
   console.log(`Input array length: ${inputArray.length}`);
 
+  const pattern = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-  return 0;
+  // step 1: split each string into an array of characters
+  const program = inputArray[0].split("");
+  // console.log(program.length);
+  
+  let totalDist = 0;
+  let currentDist = 0;
+  let arrowPosition = 1;
+  for (let i = 0; i <= program.length - 1; i++) {
+    const instr = program[i];
+    console.log("Instruction: ", instr);
+
+    // for (let j = keptArrowPosition; j < pattern.length; j++) {
+    while (arrowPosition < pattern.length) {
+      const arrow = pattern[arrowPosition];
+      currentDist++;
+      console.log("Arrow: ", arrow);
+      console.log("Current Dist: ", currentDist);
+
+      if (arrow == instr) {
+        console.log("chars are equal!");
+        totalDist = totalDist + currentDist;
+        currentDist = 0;
+        arrowPosition++;
+        break;
+      }
+      arrowPosition++;
+      if (arrow == 'v') {
+        console.log("reset arrow position");
+        arrowPosition = 0;
+      }
+    }
+    console.log("continuing on with outer for loop after break???");
+  }
+
+  return totalDist;
 }
-
-// function Day2FarmlandPart2(inputArray) {
-//   console.log("Day2FarmlandPart2");
-// //   console.log(`Example array length: ${exampleArray.length}`);
-//   console.log(`Input array length: ${inputArray.length}`);
-
-//   // step 1: map: key = id, value = count of id
-//   const map = new Map();
-//   const maplist = inputArray.forEach((id, index) => {
-//     const result = map.get(id);
-//     if (result) {
-//         map.set(id, result + 1);
-//     } else {
-//         map.set(id, 1);
-//     }
-//   })
-
-// //   for (const [key, value] of map) {
-// //     console.log(`${key}: ${value}`);
-// //   }
-
-//   // step 2: sort by count descending
-//   const ascending = Array.from(map.entries()).sort((a, b) => a[1] - b[1]);
-
-// //   console.log(descending);
-
-//   // step 3: take the first 3 indices and multiply them
-//   const one = ascending[0][0];
-// //   console.log(one);
-//   const two = ascending[1][0];
-// //   console.log(two);
-//   const three = ascending[2][0];
-// //   console.log(three);
-
-//   // step 4: return the result
-//   return one * two * three;
-// }
 
 module.exports = {
     Day2FarmlandPart1,
